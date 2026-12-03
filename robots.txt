@@ -1,0 +1,3 @@
+# Anteprima privata / bozza — rimuovere questo file al lancio pubblico
+User-agent: *
+Disallow: /

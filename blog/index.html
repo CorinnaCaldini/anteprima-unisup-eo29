@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow"><!-- Bozza: rimuovere al lancio pubblico -->
+  <title>Blog · Elisa Orlandini Educatrice</title>
+  <meta name="description" content="Articoli, racconti educativi, report di progetto e riflessioni su orientamento e salute mentale a cura di Elisa Orlandini.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Fredoka:wght@500;600;700&family=Rubik:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html">Elisa Orlandini <small>· Educatrice</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <nav aria-label="Navigazione principale">
+        <ul class="nav-list" id="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link nav-link--unisup" href="../unisup/index.html">UniSuperiori</a></li>
+          <li><a class="nav-link" href="../progetti.html">Progetti</a></li>
+          <li><a class="nav-link" href="index.html" aria-current="page">Blog</a></li>
+          <li><a class="nav-link" href="../contatti.html">Contatti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Diario educativo</span>
+        <h1 class="section-title">Storie, appunti e <em>progetti</em></h1>
+        <p class="page-hero-lead">
+          Racconti dalle comunità e dalle scuole, riflessioni sull’orientamento universitario senza ansia e resoconti dei laboratori sul territorio.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Filtri per categoria -->
+        <div class="filter-bar" role="group" aria-label="Filtra gli articoli per categoria">
+          <button class="filter-pill is-active" type="button" data-filter="tutti">Tutti</button>
+          <button class="filter-pill" type="button" data-filter="racconto">Racconto · Educazione</button>
+          <button class="filter-pill" type="button" data-filter="progetto">Progetto · Report</button>
+          <button class="filter-pill" type="button" data-filter="orientamento">Orientamento</button>
+          <button class="filter-pill" type="button" data-filter="salute-mentale">Salute mentale</button>
+        </div>
+
+        <!-- Articolo in evidenza (esempio reale completo) -->
+        <article class="blog-featured" data-category="racconto">
+          <div>
+            <span class="tag tag--blog">Racconto · Educazione</span>
+            <p class="card-meta">Elisa Orlandini · Articolo completo di esempio</p>
+            <h2>I confini invisibili</h2>
+            <p>
+              Un dialogo davanti al cancello blu di “Ambalakilonga”: cosa significa rimanere sulla soglia, cercare i propri confini e trovare il coraggio di scegliere la propria strada.
+            </p>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="i-confini-invisibili.html">Leggi l’articolo</a>
+            </div>
+          </div>
+          <blockquote class="blog-featured-quote">
+            «Un malchiuso portone è una porta che non è mai chiusa completamente, ma ti dà modo di poter sbirciare un po’ dall’altra parte, a volte di entrare…»
+          </blockquote>
+        </article>
+
+        <!-- Griglia articoli -->
+        <div class="cards-grid" id="blog-grid">
+          <article class="card" data-category="progetto">
+            <div>
+              <span class="tag tag--progetto">Progetto · Report</span>
+              <p class="card-meta">Oltre la soglia · Marzo 2025</p>
+              <h3>Tre classi, uno spazio sicuro: com’è andata “Oltre la soglia”</h3>
+              <p>Dalla metafora del viaggio alle fragilità condivise in cerchio: appunti da sei settimane di laboratori tra ragazzi e ragazze delle superiori.</p>
+            </div>
+            <div class="card-foot">
+              <a class="section-link" href="../progetti.html#oltre-la-soglia">Vai alla scheda progetto →</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="orientamento">
+            <div>
+              <span class="tag tag--blog">Orientamento</span>
+              <p class="card-meta">Bozza · Da completare</p>
+              <h3>Usare i dati sull’università senza farsi prendere dall’ansia</h3>
+              <p>I numeri aiutano a farsi un’idea generale, ma ogni percorso è unico: l’obiettivo non è “rientrare nella media”, ma trovare ciò che ti valorizza.</p>
+            </div>
+            <div class="card-foot">
+              <span class="placeholder-badge">Bozza in preparazione</span>
+            </div>
+          </article>
+
+          <article class="card" data-category="salute-mentale">
+            <div>
+              <span class="tag tag--blog">Salute mentale</span>
+              <p class="card-meta">Bozza · Da completare</p>
+              <h3>Perché parlare di fragilità a scuola fa bene a tutti</h3>
+              <p>Costruire reti di aiuto tra pari significa riconoscere che nessuno è invincibile, nemmeno chi sembra avere già tutte le risposte.</p>
+            </div>
+            <div class="card-foot">
+              <span class="placeholder-badge">Bozza in preparazione</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Elisa Orlandini · Educatrice</p>
+          <p>Progetti educativi, orientamento tra pari e promozione della salute mentale tra Valdisieve e Firenze.</p>
+        </div>
+
+        <div>
+          <p class="footer-title">Esplora</p>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../unisup/index.html">UniSuperiori</a></li>
+            <li><a href="../progetti.html">Progetti</a></li>
+            <li><a href="index.html">Blog</a></li>
+            <li><a href="../contatti.html">Contatti</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Contatti</p>
+          <ul class="footer-links">
+            <li><a href="mailto:elisa.orlandini29@gmail.com">elisa.orlandini29@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/elisa.orlandinieducatrice/" target="_blank" rel="noopener noreferrer">IG @elisa.orlandinieducatrice</a></li>
+            <li><a href="https://www.instagram.com/uni_superiori/" target="_blank" rel="noopener noreferrer">IG @uni_superiori</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Elisa Orlandini</span>
+        <span>elisaorlandini.it</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('[data-category]').forEach((item) => {
+          const match = filter === 'tutti' || item.dataset.category === filter;
+          item.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

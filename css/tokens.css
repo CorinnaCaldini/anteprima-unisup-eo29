@@ -1,0 +1,39 @@
+:root {
+  /* Base comune */
+  --crema: #F9EDDD;
+  --crema-2: #F3E2CB;
+  --carta: #FFF8EE;
+  --inchiostro: #3B2420;
+  --inchiostro-soft: rgba(59, 36, 32, 0.78);
+  --bordo-soft: rgba(59, 36, 32, 0.1);
+
+  /* Palette UniSup (campionata da Mappa 2026) */
+  --u-ambra: #EAA346;
+  --u-arancio: #CD762C;
+  --u-mattone: #973821;
+  --u-marrone: #815734;
+  --u-oliva: #82846B;
+  --u-salvia: #A6B698;
+  --u-bordeaux: #4C1D20;
+
+  /* Palette Elisa (sito principale) */
+  --e-bordeaux: #6B2A2E;
+  --e-bordeaux-scuro: #4C1D20;
+  --e-salvia: #A6B698;
+  --e-salvia-scuro: #6E7D62;
+  --e-ambra: #EAA346;
+  --e-sabbia: #E9D9C2;
+
+  /* Tipografia */
+  --font-body: 'Rubik', system-ui, -apple-system, sans-serif;
+  --font-elisa: 'Fraunces', Georgia, serif;
+  --font-unisup: 'Fredoka', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  /* Spaziature e raggi */
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 36px rgba(59, 36, 32, 0.07);
+  --shadow-hover: 0 12px 28px rgba(76, 29, 32, 0.11);
+  --container: 1140px;
+}

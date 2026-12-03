@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow"><!-- Bozza: rimuovere al lancio pubblico -->
+  <title>UNI-SUPERIORI · Orientamento alla pari e salute mentale</title>
+  <meta name="description" content="UniSuperiori è un progetto di promozione della salute mentale e orientamento universitario peer-to-peer da Studenti a Studenti, nato nel 2021 a Pontassieve con Elisa Orlandini e il Centro diurno Il Prato.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Fredoka:wght@500;600;700&family=Rubik:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/unisup.css">
+</head>
+<body class="theme-unisup">
+  <a class="skip-link" href="#contenuto">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html">Elisa Orlandini <small>· Educatrice</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <nav aria-label="Navigazione principale">
+        <ul class="nav-list" id="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link nav-link--unisup" href="index.html" aria-current="page">UniSuperiori</a></li>
+          <li><a class="nav-link" href="../progetti.html">Progetti</a></li>
+          <li><a class="nav-link" href="../blog/index.html">Blog</a></li>
+          <li><a class="nav-link" href="../contatti.html">Contatti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <!-- ================= HERO ================= -->
+    <section class="u-hero">
+      <div class="u-hero-sky" aria-hidden="true">
+        <!-- Pianeti e pallini (palette Locandina 2026) -->
+        <span class="u-planet" style="inline-size:54px;block-size:54px;background:var(--u-ambra);top:36px;left:6%;opacity:.42"></span>
+        <span class="u-planet" style="inline-size:18px;block-size:18px;background:var(--u-arancio);top:128px;left:13%;opacity:.72;animation-delay:-2.4s"></span>
+        <span class="u-planet u-planet--hide-sm" style="inline-size:30px;block-size:30px;background:var(--e-sabbia);top:220px;left:19%;opacity:.75;animation-delay:-4.2s"></span>
+        <span class="u-planet" style="inline-size:12px;block-size:12px;background:var(--u-salvia);top:310px;left:8%;opacity:.75;animation-delay:-1.1s"></span>
+        <span class="u-planet" style="inline-size:66px;block-size:66px;background:var(--u-salvia);bottom:95px;left:4%;opacity:.4;animation-delay:-5s"></span>
+        <span class="u-planet u-planet--hide-sm" style="inline-size:14px;block-size:14px;background:var(--u-ambra);bottom:195px;left:16%;opacity:.65;animation-delay:-3.3s"></span>
+
+        <span class="u-planet" style="inline-size:24px;block-size:24px;background:var(--u-arancio);top:148px;right:11%;opacity:.68;animation-delay:-3s"></span>
+        <span class="u-planet u-planet--hide-sm" style="inline-size:44px;block-size:44px;background:var(--e-sabbia);top:54px;right:7%;opacity:.72;animation-delay:-1.8s"></span>
+        <span class="u-planet" style="inline-size:11px;block-size:11px;background:var(--u-mattone);top:240px;right:17%;opacity:.55;animation-delay:-4.8s"></span>
+        <span class="u-planet" style="inline-size:38px;block-size:38px;background:var(--u-ambra);bottom:125px;right:6%;opacity:.38;animation-delay:-2s"></span>
+        <span class="u-planet u-planet--hide-sm" style="inline-size:16px;block-size:16px;background:var(--u-oliva);bottom:225px;right:14%;opacity:.45;animation-delay:-6s"></span>
+
+        <!-- Icone spazio e stelline dai materiali -->
+        <img class="u-ornament" src="../assets/icons/planet-sage.svg" alt="" style="inline-size:48px;top:82px;left:18%;animation-delay:-1.5s">
+        <img class="u-ornament" src="../assets/icons/rocket-sage-light.svg" alt="" style="inline-size:44px;top:68px;right:17%;animation-delay:-4s">
+        <img class="u-ornament u-planet--hide-sm" src="../assets/icons/planet-sage-light.svg" alt="" style="inline-size:40px;bottom:165px;right:18%;opacity:.48;animation-delay:-2.7s">
+        <img class="u-ornament" src="../assets/icons/star-sage.svg" alt="" style="inline-size:24px;top:255px;left:11%;opacity:.62;animation-delay:-3.6s">
+        <img class="u-ornament u-planet--hide-sm" src="../assets/icons/star-sage-light.svg" alt="" style="inline-size:28px;bottom:145px;left:15%;opacity:.65;animation-delay:-0.9s">
+        <img class="u-ornament" src="../assets/icons/star-sage.svg" alt="" style="inline-size:22px;top:205px;right:9%;opacity:.58;animation-delay:-5.2s">
+
+        <!-- Stelline dorate (stile Locandina 2026) -->
+        <svg class="u-hero-star" viewBox="0 0 24 24" fill="currentColor" style="inline-size:18px;top:178px;left:22%;color:var(--u-ambra);animation-delay:-2.2s">
+          <path d="M12 2l2.3 6.8L21 12l-6.7 3.2L12 22l-2.3-6.8L3 12l6.7-3.2z"/>
+        </svg>
+        <svg class="u-hero-star u-planet--hide-sm" viewBox="0 0 24 24" fill="currentColor" style="inline-size:15px;top:118px;right:23%;color:var(--u-arancio);animation-delay:-4.5s">
+          <path d="M12 2l2.3 6.8L21 12l-6.7 3.2L12 22l-2.3-6.8L3 12l6.7-3.2z"/>
+        </svg>
+        <svg class="u-hero-star" viewBox="0 0 24 24" fill="currentColor" style="inline-size:20px;bottom:180px;right:12%;color:var(--u-ambra);animation-delay:-1.2s">
+          <path d="M12 2l2.3 6.8L21 12l-6.7 3.2L12 22l-2.3-6.8L3 12l6.7-3.2z"/>
+        </svg>
+      </div>
+
+      <div class="container">
+        <img class="u-hero-art" src="../assets/img/piccolo-principe-volpe-seduti-trasparente.png" alt="Illustrazione di UniSuperiori: il Piccolo Principe con la volpe seduto su un pianeta">
+        <h1 class="u-hero-title">
+          <span class="u-a">UNI</span><span class="u-dash">-</span><span class="u-s">SUPERIORI</span>
+        </h1>
+        <p class="u-kicker-stack">
+          <span class="u-kicker u-kicker--amber">Un progetto di promozione</span>
+          <span class="u-kicker u-kicker--orange">della salute mentale</span>
+          <span class="u-kicker u-kicker--green">che nasce dal racconto</span>
+        </p>
+        <p class="u-hand">da Studenti a Studenti</p>
+
+        <div class="btn-group">
+          <a class="btn btn-u-primary" href="#edizioni">Scopri l’edizione 2026</a>
+          <a class="btn btn-u-secondary" href="#volontari">Diventa volontario</a>
+        </div>
+
+        <nav class="u-jump-nav" aria-label="Sezioni di UniSuperiori">
+          <a href="#progetto">Il progetto</a>
+          <a href="#obiettivi">Obiettivi</a>
+          <a href="#come-funziona">Come funziona</a>
+          <a href="#edizioni">Edizioni</a>
+          <a href="#partner">Realtà che collaborano</a>
+          <a href="#risorse">Risorse utili</a>
+          <a href="#volontari">Per volontari</a>
+          <a href="#contatti-unisuperiori">Contatti</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================= 1. IL PROGETTO ================= -->
+    <section class="u-band u-band--carta reveal" id="progetto">
+      <div class="container">
+        <div class="u-story-grid">
+          <div>
+            <span class="u-eyebrow">Il progetto · Dal 2021</span>
+            <h2 class="u-h2">La nostra storia</h2>
+
+            <blockquote class="u-dream-quote">
+              «Eravamo solo studenti universitari con il sogno di costruire insieme ai ragazzi delle superiori un futuro migliore, in cui tutti avrebbero avuto le stesse opportunità di scoprire la strada più luminosa del loro futuro.»
+            </blockquote>
+
+            <p class="u-body-p">
+              <em class="hl">Uni-Superiori</em> è un progetto di promozione della salute mentale e orientamento al futuro, nato nel <em class="hl">2021</em> grazie alla collaborazione tra l’educatrice professionale <em class="hl">Elisa Orlandini</em> e gli operatori sanitari del <em class="hl">Centro diurno di Salute mentale “Il Prato”</em> di Pontassieve.
+            </p>
+            <p class="u-body-p">
+              In quel periodo stavamo affrontando come comunità la pandemia da Covid-19 e la fatica della DAD: il futuro sembrava incerto soprattutto per i più giovani. Da quelle emozioni condivise è nata un’idea semplice e concreta: <em class="hl">aiutare i ragazzi delle superiori grazie alla vicinanza di studenti più grandi</em>, testimoni autentici del fatto che il futuro esiste ed è pieno di possibilità.
+            </p>
+
+            <div class="btn-group">
+              <a class="btn btn-u-secondary" href="https://www.instagram.com/p/DW6I71jDF23/" target="_blank" rel="noopener noreferrer">
+                Guarda il reel: come è nato UniSuperiori →
+              </a>
+            </div>
+          </div>
+
+          <figure class="u-lantern-figure">
+            <div class="u-lantern-scene" role="img" aria-label="Illustrazione di una grande lanterna centrale con piccole lanterne luminose che oscillano nel cielo al tramonto">
+              <img class="u-lantern u-lantern--base" src="../assets/img/lanterne/base.png" alt="" aria-hidden="true">
+              <img class="u-lantern u-lantern--l1" src="../assets/img/lanterne/l1.png" alt="" aria-hidden="true">
+              <img class="u-lantern u-lantern--l2" src="../assets/img/lanterne/l2.png" alt="" aria-hidden="true">
+              <img class="u-lantern u-lantern--l3" src="../assets/img/lanterne/l3.png" alt="" aria-hidden="true">
+              <img class="u-lantern u-lantern--l4" src="../assets/img/lanterne/l4.png" alt="" aria-hidden="true">
+              <img class="u-lantern u-lantern--bird" src="../assets/img/lanterne/bird.png" alt="" aria-hidden="true">
+            </div>
+            <figcaption class="u-illu-caption">Possiamo ricostruire il nostro futuro, aiutandoci l’un l’altro.</figcaption>
+          </figure>
+        </div>
+
+        <div class="u-voice-strip">
+          <div class="u-voice-pill">«Siamo qui per raccontarvi quanto sia normale avere una criptonite: essere all’università non significa essere invincibili.»</div>
+          <div class="u-voice-pill">«Chi meglio di noi universitari può capire la frustrazione e la paura degli studenti più giovani? Siamo studenti anche noi!»</div>
+          <div class="u-voice-pill">«Come voi, abbiamo paura del futuro. Come voi, ci sentiamo soli. Ma insieme possiamo costruire un’altra strada.»</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. OBIETTIVI ================= -->
+    <section class="u-band reveal" id="obiettivi">
+      <div class="container">
+        <span class="u-eyebrow u-eyebrow--sage">Perché lo facciamo</span>
+        <h2 class="u-h2 u-h2--oliva">Gli obiettivi del progetto</h2>
+        <p class="u-lead">
+          UniSuperiori non è una semplice fiera universitaria: è uno spazio protetto in cui scegliere il proprio futuro parlando apertamente di benessere emotivo e fragilità.
+        </p>
+
+        <div class="u-why-stage">
+          <fieldset class="u-why-filters">
+            <legend class="sr-only">Esplora gli obiettivi per tema</legend>
+            <label class="u-why-filter">
+              <input class="sr-only" type="radio" name="why-theme" value="all" checked>
+              <span>Tutti</span>
+            </label>
+            <label class="u-why-filter u-why-filter--salute">
+              <input class="sr-only" type="radio" name="why-theme" value="salute">
+              <span><i aria-hidden="true"></i>Salute mentale &amp; Ascolto</span>
+            </label>
+            <label class="u-why-filter u-why-filter--rete">
+              <input class="sr-only" type="radio" name="why-theme" value="rete">
+              <span><i aria-hidden="true"></i>Rete &amp; Inclusione</span>
+            </label>
+            <label class="u-why-filter u-why-filter--futuro">
+              <input class="sr-only" type="radio" name="why-theme" value="futuro">
+              <span><i aria-hidden="true"></i>Futuro &amp; Vita</span>
+            </label>
+          </fieldset>
+
+          <svg class="sr-only" aria-hidden="true">
+            <symbol id="u-star-icon" viewBox="0 -960 960 960">
+              <path d="m315-690.15 108.15-141.93q10.77-14.41 25.58-21.16Q463.54-860 480-860t31.27 6.76q14.81 6.75 25.58 21.16L645-690.15l165.38 55.84q23.7 7.62 36.96 26.87 13.27 19.26 13.27 42.54 0 10.75-3.14 21.43T847.15-523L739.46-373.54l4 158.62q1 31.59-20.83 53.25Q700.81-140 671.77-140q-.85 0-20.08-2.62L480-191.85l-171.69 49.23q-5 2-10.32 2.31-5.32.31-9.76.31-29.31 0-51-21.67-21.69-21.66-20.69-53.25l4-159.62L113.46-523q-7.18-9.83-10.32-20.55Q100-554.28 100-565q0-22.63 13.18-42.09 13.18-19.46 36.82-27.6l165-55.46Zm37.08 51.69-182.85 60.92q-5.77 1.92-7.88 7.89-2.12 5.96 1.73 10.96l117.84 166.31-4.38 178.69q-.39 6.54 4.61 10.38 5 3.85 11.16 1.93L480-254.08l187.69 53.7q6.16 1.92 11.16-1.93 5-3.84 4.61-10.38l-4.38-179.69 117.84-164.31q3.85-5 1.73-10.96-2.11-5.97-7.88-7.89l-182.85-62.92-118.3-156.15q-3.47-5.01-9.62-5.01-6.15 0-9.62 5.01l-118.3 156.15ZM480-499.62Z"/>
+            </symbol>
+          </svg>
+
+          <ul class="u-why-cloud">
+            <li class="u-why-chip u-why-chip--salute" data-theme="salute" style="--tilt:-1.4deg;--i:0">
+              <svg class="u-why-star" fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+              Promozione della salute mentale
+            </li>
+            <li class="u-why-chip u-why-chip--futuro" data-theme="futuro" style="--tilt:1.1deg;--i:1">
+              <svg class="u-why-star" fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+              Orientamento consapevole al futuro
+            </li>
+            <li class="u-why-chip u-why-chip--rete" data-theme="rete" style="--tilt:-0.8deg;--i:2">
+              <svg class="u-why-star" fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+              Creare una rete di aiuto tra pari
+            </li>
+            <li class="u-why-chip u-why-chip--salute" data-theme="salute" style="--tilt:1.5deg;--i:3">
+              <svg class="u-why-star" fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+              Lotta allo stigma
+            </li>
+            <li class="u-why-chip u-why-chip--salute" data-theme="salute" style="--tilt:-1.1deg;--i:4">
+              <svg class="u-why-star" fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+              Imparare ad amare le nostre fragilità
+            </li>
+            <li class="u-why-chip u-why-chip--rete" data-theme="rete" style="--tilt:0.9deg;--i:5">
+              <svg class="u-why-star" fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+              Promozione dell’inclusione
+            </li>
+            <li class="u-why-chip u-why-chip--salute" data-theme="salute" style="--tilt:-0.6deg;--i:6">
+              <svg class="u-why-star" fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+              Stimolare la consapevolezza emotiva
+            </li>
+            <li class="u-why-chip u-why-chip--rete" data-theme="rete" style="--tilt:1.2deg;--i:7">
+              <svg class="u-why-star" fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+              Offrire aiuti concreti da parte degli operatori sanitari
+            </li>
+            <li class="u-why-chip u-why-chip--salute" data-theme="salute" style="--tilt:-1.3deg;--i:8">
+              <svg class="u-why-star" fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+              Insegnare ad ascoltarsi
+            </li>
+            <li class="u-why-chip u-why-chip--futuro" data-theme="futuro" style="--tilt:0.7deg;--i:9">
+              <svg class="u-why-star" fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+              Promuovere l’importanza dell’esperienza per conoscere la vita
+            </li>
+          </ul>
+
+          <p class="u-why-finale" data-theme="futuro">
+            <svg fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+            <span>…e soprattutto: <strong>Credere nella vita!</strong></span>
+            <svg fill="currentColor" aria-hidden="true"><use href="#u-star-icon"/></svg>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. COME FUNZIONA ================= -->
+    <section class="u-band u-band--carta reveal" id="come-funziona">
+      <div class="container">
+        <span class="u-eyebrow">Un’open day alla pari</span>
+        <h2 class="u-h2">Come funziona l’evento</h2>
+        <p class="u-lead">
+          Cosa offriamo di diverso rispetto agli altri open day? Portiamo direttamente a scuola un dialogo sincero, senza filtri, costruito insieme a universitari, professionisti e operatori sanitari.
+        </p>
+
+        <div class="u-how-grid">
+          <div>
+            <ul class="u-checklist">
+              <li>Gli studenti di <em class="hl">oltre 55 facoltà universitarie</em> diverse vengono direttamente nella scuola;</li>
+              <li>Partecipano <em class="hl">universitari, rappresentanti del mondo del lavoro, ITS Academy e operatori sanitari</em>;</li>
+              <li><em class="hl">Raccontiamo la verità</em>, nel bene e nel male dell’esperienza vissuta: traguardi, dubbi e fatiche;</li>
+              <li>Parliamo di salute mentale, facendo <em class="hl">prevenzione e promozione del benessere</em>;</li>
+              <li>Lasciamo <em class="hl">contatti reali</em> di universitari e operatori sanitari, così nessuno resti solo dopo l’evento;</li>
+              <li>La <em class="hl">rete di volontari</em> è un gruppo vero di giovani che si ritrova in riunioni e laboratori per migliorare ogni edizione;</li>
+              <li>Crediamo nella valorizzazione della <em class="hl">fragilità personale</em> come strumento per amare noi stessi.</li>
+            </ul>
+
+            <p class="u-agora-note">
+              «In pochi mesi ha preso vita una vera e propria <strong>rete sociale</strong> di volontari, che si sono conosciuti tramite social network e passaparola, per andare a costruire una vera e propria <strong>Agorà</strong> nella scuola.»
+            </p>
+          </div>
+
+          <div class="u-steps-card">
+            <div class="u-steps-head">
+              <h3 class="u-h3">La struttura della giornata</h3>
+              <span class="u-steps-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+                Una mattinata
+              </span>
+            </div>
+            <p class="u-body-p">La mattinata alterna un momento di ascolto collettivo al confronto diretto ai banchini:</p>
+            <ul class="u-timeline">
+              <li class="u-step--ambra">
+                <span class="u-step-clock" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    <path d="M8 10.5h8M8 14h5"/>
+                  </svg>
+                </span>
+                <div class="u-step-body">
+                  <strong>Discorso introduttivo</strong>
+                  <p>Le educatrici e la psichiatra aprono l’incontro parlando di benessere mentale e presentando i servizi del territorio.</p>
+                </div>
+              </li>
+              <li class="u-step--arancio">
+                <span class="u-step-clock" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5H7.5"/>
+                  </svg>
+                </span>
+                <div class="u-step-body">
+                  <strong>Primo turno di Open Day</strong>
+                  <p>Il primo gruppo di classi visita liberamente gli stand in palestra per fare domande singolarmente o in piccoli gruppi.</p>
+                </div>
+              </li>
+              <li class="u-step--salvia u-step--compact">
+                <span class="u-step-clock" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 9h1a3.5 3.5 0 1 1 0 7h-1"/>
+                    <path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9z"/>
+                    <path d="M7 4v2.5M10.5 3.5V6M14 4v2.5"/>
+                  </svg>
+                </span>
+                <div class="u-step-body">
+                  <strong>Intervallo scolastico</strong>
+                </div>
+              </li>
+              <li class="u-step--mattone">
+                <span class="u-step-clock" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 12l-2-4M12 12h4.5"/>
+                  </svg>
+                </span>
+                <div class="u-step-body">
+                  <strong>Secondo turno di Open Day</strong>
+                  <p>Si ripete il discorso introduttivo per il secondo gruppo di classi e gli stand restano aperti fino a fine mattinata.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="u-ambiti-wrap">
+          <h3 class="u-h3">Tante strade diverse, un’unica mappa</h3>
+          <p class="u-body-p">
+            La lista esatta dei banchini cambia ogni anno in base ai volontari e alle realtà partecipanti, perché il dopo-diploma non ha una sola direzione. In palestra trovi percorsi universitari, formazione tecnica, ingresso nel lavoro ed esperienze di volontariato — ciascuno riconoscibile dal proprio colore sulla mappa:
+          </p>
+
+          <div class="u-bento-paths">
+            <!-- Famiglia 1: Università e Accademie -->
+            <section class="u-path-group u-path-group--wide" aria-labelledby="paths-uni">
+              <hgroup class="u-path-group-head">
+                <p class="u-path-kicker">Studio e ricerca</p>
+                <h4 id="paths-uni">Università e Accademie</h4>
+              </hgroup>
+              <div class="u-planets-grid u-planets-grid--three">
+                <article class="u-planet-card">
+                  <svg class="u-planet-svg" viewBox="0 0 88 64" fill="none" aria-hidden="true">
+                    <path d="M11 45c10 7 56 3 66-14" stroke="var(--u-ambra)" stroke-width="1.4" stroke-dasharray="2.5 3.5" stroke-linecap="round" opacity="0.55"/>
+                    <circle cx="44" cy="34" r="19" fill="var(--u-ambra)"/>
+                    <path d="M55 18a19 19 0 0 1-24 29 19 19 0 0 0 24-29z" fill="#3B2420" opacity="0.14"/>
+                    <ellipse cx="36" cy="27" rx="4.2" ry="3.2" transform="rotate(-18 36 27)" fill="#973821" opacity="0.22"/>
+                    <circle cx="49" cy="40" r="3.4" fill="#973821" opacity="0.2"/>
+                    <circle cx="38" cy="42" r="2" fill="#973821" opacity="0.18"/>
+                    <path d="M31 23a14 14 0 0 1 11-5" stroke="#FFF8EE" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>
+                    <path d="M18 16l1.3 3.2 3.2 1.3-3.2 1.3L18 25l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="var(--u-arancio)"/>
+                    <circle cx="71" cy="18" r="2" fill="var(--u-salvia)"/>
+                  </svg>
+                  <h5>Umanistico e Sociale</h5>
+                  <p>Culture, persone, educazione, diritto, economia e arti.</p>
+                </article>
+                <article class="u-planet-card">
+                  <svg class="u-planet-svg" viewBox="0 0 88 64" fill="none" aria-hidden="true">
+                    <path d="M12 43c-2-5 12-13 30-18s33-5 35 0" stroke="var(--u-ambra)" stroke-width="3.6" stroke-linecap="round" opacity="0.72"/>
+                    <circle cx="44" cy="34" r="17.5" fill="var(--u-arancio)"/>
+                    <path d="M54 19a17.5 17.5 0 0 1-22 27 17.5 17.5 0 0 0 22-27z" fill="#3B2420" opacity="0.16"/>
+                    <circle cx="39" cy="27" r="2.6" fill="#4C1D20" opacity="0.2"/>
+                    <circle cx="49" cy="42" r="2.2" fill="#4C1D20" opacity="0.18"/>
+                    <path d="M77 25c2 5-12 13-30 18s-33 5-35 0" stroke="var(--u-ambra)" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M75 26c1 3.8-12 11.2-29 15.8-16 4.4-30 4.6-32 1" stroke="#FFF8EE" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+                    <path d="M68 11l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1z" fill="var(--u-ambra)"/>
+                    <circle cx="20" cy="18" r="1.8" fill="var(--u-salvia)"/>
+                  </svg>
+                  <h5>Architettura e Design</h5>
+                  <p>Progetto, spazi, moda, grafica e accademie creative.</p>
+                </article>
+                <article class="u-planet-card">
+                  <svg class="u-planet-svg" viewBox="0 0 88 64" fill="none" aria-hidden="true">
+                    <path d="M10 43c-2-6 11-15 30-20s35-4 37 2" stroke="var(--u-oliva)" stroke-width="1.6" stroke-dasharray="3 3.5" stroke-linecap="round" opacity="0.55"/>
+                    <circle cx="37" cy="35" r="18.5" fill="var(--u-salvia)"/>
+                    <path d="M47 19a18.5 18.5 0 0 1-23 28 18.5 18.5 0 0 0 23-28z" fill="#3B2420" opacity="0.13"/>
+                    <circle cx="30" cy="31" r="3.4" fill="var(--u-oliva)" opacity="0.32"/>
+                    <circle cx="41" cy="42" r="2.5" fill="var(--u-oliva)" opacity="0.28"/>
+                    <path d="M25 24a13 13 0 0 1 10-4.5" stroke="#FFF8EE" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                    <path d="M77 25c2 6-11 15-30 20s-35 4-37-2" stroke="var(--u-oliva)" stroke-width="1.6" stroke-dasharray="3 3.5" stroke-linecap="round" opacity="0.72"/>
+                    <!-- Satellite Ingegnerie in orbita -->
+                    <circle cx="69" cy="24" r="9" fill="var(--u-oliva)" stroke="var(--carta)" stroke-width="2.2"/>
+                    <circle cx="66.5" cy="22" r="2" fill="#FFF8EE" opacity="0.35"/>
+                    <circle cx="71.5" cy="26.5" r="1.7" fill="#3B2420" opacity="0.24"/>
+                    <path d="M15 15l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="var(--u-ambra)"/>
+                  </svg>
+                  <h5>Scientifico &amp; Ingegnerie</h5>
+                  <p>Scienze, sanità, informatica e il loro satellite dedicato alle <em class="hl-oliva">Ingegnerie</em>.</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- Famiglia 2: Formazione professionalizzante -->
+            <section class="u-path-group u-path-group--its" aria-labelledby="paths-its">
+              <hgroup class="u-path-group-head">
+                <p class="u-path-kicker">Formazione che diventa mestiere</p>
+                <h4 id="paths-its">Percorsi professionalizzanti</h4>
+              </hgroup>
+              <div class="u-planets-grid">
+                <article class="u-planet-card">
+                  <svg class="u-planet-svg" viewBox="0 0 88 64" fill="none" aria-hidden="true">
+                    <path d="M11 41c-1.5-5 13-12 31-16s34-3 35.5 2" stroke="var(--u-ambra)" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+                    <circle cx="44" cy="34" r="17.5" fill="var(--u-bordeaux)"/>
+                    <path d="M32 23a13 13 0 0 1 11-4.5" stroke="#FFF8EE" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+                    <circle cx="38" cy="39" r="3" fill="#FFF8EE" opacity="0.14"/>
+                    <circle cx="51" cy="29" r="2.2" fill="#FFF8EE" opacity="0.16"/>
+                    <path d="M77.5 27c1.5 5-13 12-31 16s-34 3-35.5-2" stroke="var(--u-ambra)" stroke-width="3.6" stroke-linecap="round"/>
+                    <circle cx="72" cy="30" r="3" fill="var(--u-salvia)" stroke="var(--carta)" stroke-width="1.5"/>
+                    <path d="M20 12l1.2 2.8 2.8 1.2-2.8 1.2L20 20l-1.2-2.8-2.8-1.2 2.8-1.2z" fill="var(--u-ambra)"/>
+                  </svg>
+                  <h5>ITS Academy</h5>
+                  <p>Formazione terziaria ad alta pratica, costruita insieme alle imprese.</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- Famiglia 3: Lavoro e Volontariato -->
+            <section class="u-path-group" aria-labelledby="paths-field">
+              <hgroup class="u-path-group-head">
+                <p class="u-path-kicker">Esperienze oltre l’aula</p>
+                <h4 id="paths-field">Lavoro e Volontariato</h4>
+              </hgroup>
+              <div class="u-planets-grid u-planets-grid--two">
+                <article class="u-planet-card">
+                  <svg class="u-planet-svg" viewBox="0 0 88 64" fill="none" aria-hidden="true">
+                    <circle cx="44" cy="34" r="18.5" fill="var(--u-mattone)"/>
+                    <path d="M27 29c10 3 24 2 35-2" stroke="var(--u-ambra)" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+                    <path d="M26 37c12 3 25 2 36-2" stroke="#F9EDDD" stroke-width="2.4" stroke-linecap="round" opacity="0.32"/>
+                    <path d="M31 45c8 2 18 1.5 26-1.5" stroke="var(--u-ambra)" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/>
+                    <path d="M54 18a18.5 18.5 0 0 1-22 29 18.5 18.5 0 0 0 22-29z" fill="#3B2420" opacity="0.18"/>
+                    <path d="M68 15l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1z" fill="var(--u-ambra)"/>
+                    <circle cx="19" cy="43" r="2.2" fill="var(--u-salvia)"/>
+                  </svg>
+                  <h5>Mondo del Lavoro</h5>
+                  <p>Primo impiego, agenzie e carriere dirette.</p>
+                </article>
+                <article class="u-planet-card">
+                  <svg class="u-planet-svg" viewBox="0 0 88 64" fill="none" aria-hidden="true">
+                    <path d="M14 25c3-5 17-3 33 4s28 16 25 21" stroke="var(--u-salvia)" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+                    <circle cx="44" cy="34" r="18" fill="var(--u-marrone)"/>
+                    <path d="M54 19a18 18 0 0 1-22 28 18 18 0 0 0 22-28z" fill="#3B2420" opacity="0.18"/>
+                    <circle cx="37" cy="29" r="3.2" fill="#F9EDDD" opacity="0.18"/>
+                    <circle cx="49" cy="40" r="2.4" fill="#F9EDDD" opacity="0.15"/>
+                    <path d="M72 50c-3 5-17 3-33-4S11 30 14 25" stroke="var(--u-salvia)" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M67 14l1.1 2.6 2.6 1.1-2.6 1.1-1.1 2.6-1.1-2.6-2.6-1.1 2.6-1.1z" fill="var(--u-ambra)"/>
+                    <circle cx="20" cy="48" r="1.8" fill="var(--u-arancio)"/>
+                  </svg>
+                  <h5>Volontariato</h5>
+                  <p>Servizio Civile e progetti sul territorio e all’estero.</p>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <p class="u-its-note">
+            <strong>Cos’è un ITS Academy?</strong> Gli Istituti Tecnologici Superiori fanno parte del sistema terziario di istruzione: sono accademie altamente professionalizzanti che rilasciano anche crediti universitari.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. EDIZIONI ================= -->
+    <section class="u-band reveal" id="edizioni">
+      <div class="container">
+        <span class="u-eyebrow">Archivio</span>
+        <h2 class="u-h2">Le edizioni di UniSuperiori</h2>
+        <p class="u-lead" style="margin-bottom:28px">
+          Ogni anno ha la sua pagina dedicata con la mappa degli stand, i partner di quell’edizione, i materiali scaricabili, le foto e le voci di chi ha partecipato.
+        </p>
+
+        <!-- Edizione più recente in evidenza -->
+        <article class="u-edition-featured">
+          <div>
+            <div class="u-edition-top">
+              <span class="tag tag--unisup-sage">Edizione più recente</span>
+              <div class="u-date-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="17" rx="3"/>
+                  <path d="M8 2v4M16 2v4M3 10h18"/>
+                </svg>
+                22 aprile 2026
+              </div>
+            </div>
+            <h3 class="u-edition-title">UniSuperiori <span>2026</span></h3>
+            <p class="u-body-p">
+              Circa <em class="hl">70 postazioni</em> tra facoltà universitarie, accademie di design, ITS Academy, agenzie del lavoro, volontariato e Spazio Interattivo, con mappa cliccabile, flyer e locandina scaricabili.
+            </p>
+            <div class="btn-group">
+              <a class="btn btn-u-primary" href="2026.html">Vai all’edizione 2026</a>
+            </div>
+          </div>
+
+          <ul class="u-edition-meta-list">
+            <li><img src="../assets/icons/location-sage.svg" alt="" aria-hidden="true"><span><strong>Sede:</strong> ITS E. Balducci, Pontassieve (FI)</span></li>
+            <li><img src="../assets/icons/book-sage.svg" alt="" aria-hidden="true"><span><strong>Stand:</strong> ~70 banchini tra facoltà, ITS, lavoro e volontariato</span></li>
+            <li><img src="../assets/icons/star-sage.svg" alt="" aria-hidden="true"><span><strong>Contenuti:</strong> mappa interattiva, PDF, partner e testimonianze</span></li>
+          </ul>
+        </article>
+
+        <!-- Archivio edizioni passate -->
+        <div class="u-editions-grid">
+          <article class="u-edition-card">
+            <div>
+              <div class="u-edition-year">2025</div>
+              <h3 class="u-h3">07 aprile 2025</h3>
+              <p class="u-body-p">ITS E. Balducci, Pontassieve · 8:30 – 13:30. Mappa degli stand, carosello social, flyer, locandina e i contenuti video della giornata.</p>
+            </div>
+            <div class="u-edition-links">
+              <a class="section-link" href="2025.html">Scheda 2025 →</a>
+              <a class="section-link" href="https://www.instagram.com/p/DIPLuvrsRcz/" target="_blank" rel="noopener noreferrer">Reel IG</a>
+              <a class="section-link" href="https://www.instagram.com/p/DId-RmiIwAwqwjJ-suHmDdRZyM9MOETEe7KXNo0/?img_index=1" target="_blank" rel="noopener noreferrer">Foto IG</a>
+            </div>
+          </article>
+
+          <article class="u-edition-card">
+            <div>
+              <div class="u-edition-year">2024</div>
+              <h3 class="u-h3">Edizione 2024</h3>
+              <p class="u-body-p">La rete cresce tra studenti universitari, volontari e partner dell’edizione. Disponibili flyer e locandina originali realizzati da Elisa.</p>
+            </div>
+            <div class="u-edition-links">
+              <a class="section-link" href="2024.html">Scheda 2024 →</a>
+            </div>
+          </article>
+
+          <article class="u-edition-card">
+            <div>
+              <div class="u-edition-year">2023</div>
+              <h3 class="u-h3">Edizione 2023</h3>
+              <p class="u-body-p">Gli inizi in palestra tra banchini, domande a tu per tu e i primi volontari. Galleria fotografica dell’evento disponibile nell’archivio.</p>
+            </div>
+            <div class="u-edition-links">
+              <a class="section-link" href="2023.html">Scheda 2023 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. REALTÀ CHE COLLABORANO (SOLO PARTNER PERMANENTI) ================= -->
+    <section class="u-band u-band--carta reveal" id="partner">
+      <div class="container">
+        <span class="u-eyebrow u-eyebrow--sage">Rete permanente di salute mentale</span>
+        <h2 class="u-h2 u-h2--oliva">Realtà che collaborano stabilmente</h2>
+        <p class="u-lead">
+          Fin dalla nascita del progetto nel 2021, UniSuperiori cammina insieme ai servizi pubblici di salute mentale del territorio, sempre disponibili per offrire ascolto e supporto concreto.
+        </p>
+
+        <div class="u-partners-grid">
+          <article class="u-partner-card">
+            <h3>Ambulatorio Salute Mentale Adulti</h3>
+            <ul class="u-contact-list">
+              <li><img src="../assets/icons/location-sage.svg" alt="" aria-hidden="true"><span>Via Tanzini 23, Pontassieve (FI)</span></li>
+              <li><img src="../assets/icons/call-sage.svg" alt="" aria-hidden="true"><a href="tel:0558314614">055 8314614</a></li>
+              <li><img src="../assets/icons/mail-gray.svg" alt="" aria-hidden="true"><a href="mailto:centrosalutementale.pontassieve@uslcentro.toscana.it">centrosalutementale.pontassieve@uslcentro.toscana.it</a></li>
+            </ul>
+          </article>
+
+          <article class="u-partner-card">
+            <h3>Centro diurno “Il Prato”</h3>
+            <ul class="u-contact-list">
+              <li><img src="../assets/icons/location-sage.svg" alt="" aria-hidden="true"><span>Via del Prato 41, Pontassieve (FI)</span></li>
+              <li><img src="../assets/icons/call-sage.svg" alt="" aria-hidden="true"><a href="tel:0558367122">055 8367122</a></li>
+              <li><img src="../assets/icons/mail-gray.svg" alt="" aria-hidden="true"><a href="mailto:centrodiurnoilprato@uslcentro.toscana.it">centrodiurnoilprato@uslcentro.toscana.it</a></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="u-partner-note">
+          Le associazioni, gli ITS e le aziende che collaborano in singole edizioni sono elencati direttamente nella pagina di ciascun anno.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= 6. RISORSE UTILI ================= -->
+    <section class="u-band reveal" id="risorse">
+      <div class="container">
+        <span class="u-eyebrow">Strumenti per orientarsi</span>
+        <h2 class="u-h2">Risorse utili</h2>
+
+        <blockquote class="u-dream-quote" style="margin-top:12px">
+          «Non si può mai pensare alla strada tutta in una volta, tutta intera, capisci? Si deve soltanto pensare al prossimo passo, al prossimo respiro. Sempre soltanto al gesto che viene dopo.»
+          <small style="display:block;font-family:var(--font-body);font-style:normal;font-size:.82rem;color:var(--u-oliva);margin-top:8px;letter-spacing:.08em;text-transform:uppercase">Michael Ende</small>
+        </blockquote>
+
+        <div class="u-resources-grid">
+          <article class="u-resource-card">
+            <div>
+              <span class="tag tag--unisup">Orientamento</span>
+              <h3 class="u-h3">Almalaurea · Orientamento</h3>
+              <p class="u-body-p">Per conoscere tutti i possibili percorsi di studio e i vari risvolti professionali: una banca dati completa con strumenti dedicati all’orientamento universitario e professionale.</p>
+            </div>
+            <div class="card-foot">
+              <a class="section-link" href="https://www.almalaurea.it/orientamento" target="_blank" rel="noopener noreferrer">Visita almalaurea.it/orientamento →</a>
+            </div>
+          </article>
+
+          <article class="u-resource-card">
+            <div>
+              <span class="tag tag--progetto">Statistiche laureati</span>
+              <h3 class="u-h3">Almalaurea · Profilo dei laureati</h3>
+              <p class="u-body-p">Se hai dubbi più specifici e vuoi consultare dati statistici tra le varie facoltà e i vari atenei, questo portale raccoglie indagini sui laureati dal 1999.</p>
+            </div>
+            <div class="card-foot">
+              <a class="section-link" href="https://www.almalaurea.it/i-dati/le-nostre-indagini/profilo-dei-laureati" target="_blank" rel="noopener noreferrer">Consulta il profilo dei laureati →</a>
+            </div>
+          </article>
+        </div>
+
+        <aside class="u-calm-box">
+          <strong>Prima di aprire il link, ricorda:</strong>
+          <p class="u-body-p">
+            I numeri sono utili per farsi un’idea generale, ma non devono diventare un metro di paragone con te stesso. Ogni percorso è unico e il tuo obiettivo non è “rientrare nella media”, ma trovare la strada che ti appassiona e ti valorizza. Non farti prendere dall’ansia: usa i dati con leggerezza e concentrati su ciò che vuoi davvero.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 7. PER VOLONTARI ================= -->
+    <section class="u-band u-band--carta reveal" id="volontari">
+      <div class="container">
+        <div class="u-volunteers-grid">
+          <div>
+            <img class="u-volunteers-art" src="../assets/img/piccolo-principe-volpe-gioco.png" alt="Illustrazione del Piccolo Principe che gioca con la volpe su un pianeta">
+          </div>
+          <div>
+            <span class="u-eyebrow">Unisciti alla rete</span>
+            <h2 class="u-h2">La tua storia, il loro futuro</h2>
+            <p class="u-body-p">
+              Sei uno studente universitario, un neolaureato o fai parte di un ITS, un’associazione o un percorso professionale? <em class="hl">La tua esperienza conta.</em>
+            </p>
+            <p class="u-body-p">
+              Partecipare come volontario a UniSuperiori significa dedicare una mattinata per raccontare con sincerità il tuo percorso agli studenti delle superiori — ed entrare in una rete reale di giovani che si incontrano durante l’anno tra riunioni e laboratori per crescere insieme.
+            </p>
+            <div class="btn-group">
+              <a class="btn btn-u-primary" href="#contatti-unisuperiori">Candidati come volontario</a>
+              <a class="btn btn-u-secondary" href="../assets/pdf/volantino-volontari-2026.pdf" target="_blank" rel="noopener noreferrer">Scarica il volantino volontari (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. CONTATTI DEDICATI ================= -->
+    <section class="u-band u-band--crema-2 reveal" id="contatti-unisuperiori">
+      <div class="container">
+        <span class="u-eyebrow">Scrivici</span>
+        <h2 class="u-h2 u-h2--mattone">Contatti UniSuperiori</h2>
+        <p class="u-lead">
+          Hai domande sull’evento, vuoi unirti come volontario o proporre una collaborazione? Scrivici qui sotto oppure su Instagram: rispondiamo sempre!
+        </p>
+
+        <div class="u-contact-grid">
+          <div class="u-contact-info">
+            <h3 class="u-h3">Canali diretti</h3>
+            <ul class="u-contact-list" style="margin-top:14px">
+              <li>
+                <img src="../assets/icons/instagram.svg" alt="" aria-hidden="true">
+                <a href="https://www.instagram.com/uni_superiori/" target="_blank" rel="noopener noreferrer"><strong>@uni_superiori</strong> (Instagram)</a>
+              </li>
+              <li>
+                <img src="../assets/icons/mail-gray.svg" alt="" aria-hidden="true">
+                <span>unisuperiori29@gmail.com</span>
+              </li>
+              <li>
+                <img src="../assets/icons/instagram.svg" alt="" aria-hidden="true">
+                <a href="https://www.instagram.com/elisa.orlandinieducatrice/" target="_blank" rel="noopener noreferrer">@elisa.orlandinieducatrice (fondatrice)</a>
+              </li>
+              <li>
+                <img src="../assets/icons/mail-gray.svg" alt="" aria-hidden="true">
+                <a href="mailto:elisa.orlandini29@gmail.com">elisa.orlandini29@gmail.com</a>
+              </li>
+            </ul>
+
+            <div class="u-qr-box">
+              <img src="../assets/icons/qr-unisuperiori.svg" alt="QR Code della pagina Instagram @uni_superiori">
+              <div>
+                <strong style="display:block;font-size:.92rem;color:var(--u-bordeaux)">Seguici su Instagram</strong>
+                <span style="font-size:.84rem;color:var(--inchiostro-soft)">Inquadra il QR code per aprire @uni_superiori dal telefono.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="u-form-card">
+            <form name="contatti-unisuperiori" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="unisup-contact-form">
+              <input type="hidden" name="form-name" value="contatti-unisuperiori">
+              <p class="sr-only">
+                <label>Non compilare questo campo: <input name="bot-field"></label>
+              </p>
+
+              <div class="form-field">
+                <label for="u-nome">Nome e cognome</label>
+                <input id="u-nome" name="nome" type="text" required placeholder="Come ti chiami?">
+              </div>
+
+              <div class="form-field">
+                <label for="u-email">Email</label>
+                <input id="u-email" name="email" type="email" required placeholder="nome@esempio.it">
+              </div>
+
+              <div class="form-field">
+                <label for="u-motivo">Di cosa vorresti parlarci?</label>
+                <select id="u-motivo" name="motivo">
+                  <option value="volontario">Vorrei partecipare come volontario</option>
+                  <option value="studente">Sono uno studente e ho una domanda</option>
+                  <option value="scuola">Informazioni per una scuola</option>
+                  <option value="partner">Collaborazione ente / ITS / associazione</option>
+                  <option value="altro">Altro</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="u-messaggio">Messaggio</label>
+                <textarea id="u-messaggio" name="messaggio" required placeholder="Raccontaci il tuo percorso di studi (se vuoi fare il volontario) o la tua domanda..."></textarea>
+              </div>
+
+              <button class="btn btn-u-primary" type="submit">Invia messaggio</button>
+              <p class="form-note">Il modulo recapita i messaggi direttamente a Elisa Orlandini (<code>elisa.orlandini29@gmail.com</code>).</p>
+              <div class="form-status" id="unisup-form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Elisa Orlandini · Educatrice</p>
+          <p>Progetti educativi, orientamento tra pari e promozione della salute mentale tra Valdisieve e Firenze.</p>
+        </div>
+
+        <div>
+          <p class="footer-title">Esplora</p>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="index.html">UniSuperiori</a></li>
+            <li><a href="../progetti.html">Progetti</a></li>
+            <li><a href="../blog/index.html">Blog</a></li>
+            <li><a href="../contatti.html">Contatti</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Contatti</p>
+          <ul class="footer-links">
+            <li><a href="mailto:elisa.orlandini29@gmail.com">elisa.orlandini29@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/elisa.orlandinieducatrice/" target="_blank" rel="noopener noreferrer">IG @elisa.orlandinieducatrice</a></li>
+            <li><a href="https://www.instagram.com/uni_superiori/" target="_blank" rel="noopener noreferrer">IG @uni_superiori</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Elisa Orlandini</span>
+        <span>elisaorlandini.it</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const form = document.getElementById('unisup-contact-form');
+    const statusBox = document.getElementById('unisup-form-status');
+    if (form && statusBox && (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        statusBox.textContent = 'Anteprima locale: quando il sito sarà online su Netlify/Cloudflare, questo modulo invierà il messaggio direttamente a elisa.orlandini29@gmail.com.';
+        statusBox.classList.add('is-visible');
+      });
+    }
+  </script>
+</body>
+</html>
