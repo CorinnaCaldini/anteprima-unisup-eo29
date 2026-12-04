@@ -870,10 +870,7 @@ em.hl {
 }
 
 .u-step--compact .u-step-body {
-  padding: 11px 16px;
-  background: rgba(166, 182, 152, 0.16);
-  border-style: dashed;
-  border-color: rgba(130, 132, 107, 0.36);
+  padding: 13px 16px;
 }
 
 .u-timeline strong {
@@ -887,7 +884,6 @@ em.hl {
 
 .u-timeline .u-step--compact strong {
   margin-bottom: 0;
-  color: var(--u-oliva);
 }
 
 .u-timeline p {
@@ -1537,51 +1533,108 @@ em.hl {
 
 .ed-schedule-list {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 20px;
+  margin-block-start: 18px;
+  background: var(--crema);
+  border-radius: 22px;
+  padding: 6px 18px;
+  border: 1px solid rgba(59, 36, 32, 0.07);
 }
 
 .ed-schedule-list li {
   display: grid;
-  grid-template-columns: 126px 1fr;
-  gap: 14px;
-  align-items: start;
-  background: var(--crema);
-  border-radius: 16px;
-  padding: 14px 16px;
+  grid-template-columns: minmax(108px, 128px) 1fr;
+  column-gap: 16px;
+  align-items: baseline;
+  padding-block: 12px;
+  border-block-end: 1px dashed rgba(59, 36, 32, 0.12);
 }
 
-@media (max-width: 520px) {
-  .ed-schedule-list li {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
+.ed-schedule-list li:last-child {
+  border-block-end: 0;
+}
+
+.ed-schedule-list li.ed-sched--break {
+  margin-inline: -10px;
+  padding-inline: 10px;
+  border-radius: 12px;
+  background: rgba(166, 182, 152, 0.16);
+  border-block-end-color: transparent;
+}
+
+.ed-schedule-list li:has(+ .ed-sched--break) {
+  border-block-end-color: transparent;
 }
 
 .ed-time-badge {
   font-family: var(--font-unisup);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.98rem;
+  font-variant-numeric: tabular-nums;
   color: var(--u-arancio);
-  background: var(--carta);
-  padding: 4px 10px;
-  border-radius: 999px;
-  text-align: center;
   white-space: nowrap;
+}
+
+.ed-sched--break .ed-time-badge {
+  color: var(--u-oliva);
+}
+
+.ed-sched-body {
+  position: relative;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid rgba(234, 163, 70, 0.45);
+}
+
+.ed-sched--break .ed-sched-body {
+  border-inline-start-color: var(--u-salvia);
 }
 
 .ed-schedule-list strong {
   display: block;
+  font-family: var(--font-unisup);
+  font-weight: 600;
   color: var(--u-bordeaux);
   font-size: 0.96rem;
+  line-height: 1.25;
 }
 
-.ed-schedule-list span:not(.ed-time-badge) {
-  font-size: 0.88rem;
+.ed-sched--break strong {
+  color: var(--u-oliva);
+}
+
+.ed-schedule-list p {
+  margin-block-start: 2px;
+  font-size: 0.83rem;
   font-weight: 300;
+  line-height: 1.4;
   color: var(--inchiostro-soft);
+}
+
+@media (max-width: 480px) {
+  .ed-schedule-list {
+    padding: 4px 14px;
+  }
+
+  .ed-schedule-list li {
+    grid-template-columns: 98px 1fr;
+    column-gap: 10px;
+    padding-block: 10px;
+  }
+
+  .ed-time-badge {
+    font-size: 0.88rem;
+  }
+
+  .ed-sched-body {
+    padding-inline-start: 10px;
+  }
+
+  .ed-schedule-list strong {
+    font-size: 0.9rem;
+  }
+
+  .ed-schedule-list p {
+    font-size: 0.79rem;
+  }
 }
 
 .ed-pdf-list {

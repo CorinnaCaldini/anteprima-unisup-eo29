@@ -47,11 +47,11 @@
       <div class="container">
         <article class="project-banner">
           <div class="project-banner-art">
-            <img src="assets/img/piccolo-principe.png" alt="Illustrazione di UniSuperiori: il Piccolo Principe con la volpe su un pianeta">
+            <img src="assets/img/piccolo-principe-volpe-seduti-trasparente.png" alt="Illustrazione di UniSuperiori: il Piccolo Principe con la volpe su un pianeta">
           </div>
           <div>
             <span class="tag tag--unisup">Progetto di punta · Sezione dedicata</span>
-            <h2><span class="u-a">UNI</span>-<span class="u-s">SUPERIORI</span></h2>
+            <h2><span class="u-a">UNI</span><span class="u-dash">-</span><span class="u-s">SUPERIORI</span></h2>
             <p style="color:var(--inchiostro-soft)">
               Nato nel 2021 insieme agli operatori del Centro diurno “Il Prato”, è l’evento annuale di orientamento universitario alla pari e promozione della salute mentale, da studenti a studenti. Ha una propria sezione completa con la storia, gli obiettivi, l’archivio delle edizioni e la mappa interattiva degli stand.
             </p>
@@ -112,20 +112,46 @@
             </aside>
           </div>
 
-          <div class="gallery-3" aria-label="Immagini del post Instagram Oltre la soglia 2026">
+          <div class="gallery-3" data-lightbox-gallery aria-label="Immagini del post Instagram Oltre la soglia 2026">
             <figure>
-              <img src="assets/img/oltre-la-soglia-cover.webp" alt="Oltre la soglia 2026 — copertina presentazione">
+              <button type="button" class="gallery-trigger" data-lightbox-item aria-label="Ingrandisci slide 1: copertina presentazione Oltre la soglia 2026">
+                <img src="assets/img/oltre-la-soglia-cover.webp" alt="Oltre la soglia 2026 — copertina presentazione">
+                <span class="gallery-zoom-hint" aria-hidden="true">Ingrandisci</span>
+              </button>
             </figure>
             <figure>
-              <img src="assets/img/oltre-la-soglia-2.webp" alt="Oltre la soglia 2026 — dettagli del laboratorio">
+              <button type="button" class="gallery-trigger" data-lightbox-item aria-label="Ingrandisci slide 2: dettagli del laboratorio Oltre la soglia 2026">
+                <img src="assets/img/oltre-la-soglia-2.webp" alt="Oltre la soglia 2026 — dettagli del laboratorio">
+                <span class="gallery-zoom-hint" aria-hidden="true">Ingrandisci</span>
+              </button>
             </figure>
             <figure>
-              <img src="assets/img/oltre-la-soglia-3.webp" alt="Oltre la soglia 2026 — domande e temi del percorso">
+              <button type="button" class="gallery-trigger" data-lightbox-item aria-label="Ingrandisci slide 3: domande e temi del percorso Oltre la soglia 2026">
+                <img src="assets/img/oltre-la-soglia-3.webp" alt="Oltre la soglia 2026 — domande e temi del percorso">
+                <span class="gallery-zoom-hint" aria-hidden="true">Ingrandisci</span>
+              </button>
             </figure>
           </div>
         </article>
       </div>
     </section>
+
+    <dialog id="slide-lightbox" class="lightbox-dialog" closedby="any" aria-label="Anteprima slide ingrandita">
+      <div class="lightbox-shell">
+        <div class="lightbox-bar">
+          <span class="lightbox-counter" data-lightbox-counter>1 / 3</span>
+          <form method="dialog">
+            <button type="submit" class="lightbox-close" aria-label="Chiudi anteprima" autofocus>✕</button>
+          </form>
+        </div>
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-nav lightbox-nav--prev" data-lightbox-prev aria-label="Slide precedente">‹</button>
+          <img class="lightbox-img" data-lightbox-img src="" alt="">
+          <button type="button" class="lightbox-nav lightbox-nav--next" data-lightbox-next aria-label="Slide successiva">›</button>
+        </div>
+        <p class="lightbox-caption" data-lightbox-caption></p>
+      </div>
+    </dialog>
 
     <!-- ================= ALTRI PERCORSI & CRESCITA BLOG ================= -->
     <section class="section reveal">

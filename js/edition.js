@@ -62,16 +62,17 @@
   let infoHtml = '';
   if (hasSchedule || hasPdfs) {
     const scheduleItems = (data.schedule || [])
-      .map(
-        (s) => `
-        <li>
-          <span class="ed-time-badge">${esc(s.time)}</span>
-          <div>
+      .map((s) => {
+        const isBreak = /intervallo|pausa/i.test(s.label || '');
+        return `
+        <li${isBreak ? ' class="ed-sched--break"' : ''}>
+          <time class="ed-time-badge">${esc(s.time)}</time>
+          <div class="ed-sched-body">
             <strong>${esc(s.label)}</strong>
-            ${s.note ? `<span>${esc(s.note)}</span>` : ''}
+            ${s.note ? `<p>${esc(s.note)}</p>` : ''}
           </div>
-        </li>`
-      )
+        </li>`;
+      })
       .join('');
 
     const pdfItems = (data.pdfs || [])
