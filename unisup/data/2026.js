@@ -2,9 +2,8 @@
 // Modello riutilizzabile: per creare una nuova edizione (es. 2027), duplica questo file in data/2027.js
 window.UNISUP_EDITION = {
   year: 2026,
-  title: 'UniSuperiori 2026',
-  dateDay: '22',
-  dateMonth: 'APRILE',
+  title: 'Uni-Superiori 2026',
+  dateIso: '2026-04-22',
   dateFull: '22 aprile 2026',
   venue: 'ITS E. Balducci · Pontassieve (FI)',
   subtitle: 'Un evento di orientamento alla pari e promozione della salute mentale, da Studenti a Studenti.',
@@ -33,7 +32,7 @@ window.UNISUP_EDITION = {
     },
     {
       title: 'Flyer 2026',
-      desc: 'Pieghievole sintetico con storia del progetto, orari, risorse utili e contatti.',
+      desc: 'Pieghevole sintetico con storia del progetto, orari, risorse utili e contatti.',
       href: '../assets/pdf/flyer-2026.pdf'
     },
     {
@@ -49,7 +48,7 @@ window.UNISUP_EDITION = {
       id: 'albero-di-maia',
       name: 'Associazione “Albero di Maia”',
       role: 'Partner dell’edizione 2026',
-      logo: '../assets/img/partner/albero-di-maia.jfif',
+      logo: '../assets/img/partner/albero-di-maia.webp',
       address: 'Via Guido Reni 12, Pontassieve (FI)',
       phone: '338 646 8189',
       email: 'alicemargheri@hotmail.it',
@@ -60,7 +59,7 @@ window.UNISUP_EDITION = {
       id: 'educatori-senza-frontiere',
       name: 'Educatori Senza Frontiere ETS',
       role: 'Partner & stand Volontariato',
-      logo: '../assets/img/partner/educatori-senza-frontiere.jpg',
+      logo: '../assets/img/partner/educatori-senza-frontiere.webp',
       description: 'Ente del Terzo Settore impegnato nell’educazione, nella formazione e nel volontariato in contesti italiani e internazionali.'
     },
     {

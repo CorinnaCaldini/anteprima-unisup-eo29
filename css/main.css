@@ -19,6 +19,7 @@ body {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -28,7 +29,10 @@ a {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 2px solid var(--e-bordeaux);
   outline-offset: 3px;
 }
@@ -337,10 +341,12 @@ button:focus-visible {
 }
 
 .hero-note {
-  margin-top: 22px;
+  margin-top: 26px;
   font-family: var(--font-hand);
   font-size: 1.55rem;
   color: var(--u-mattone);
+  text-align: center;
+  rotate: -1.6deg;
 }
 
 .hero-photo-wrap {
@@ -441,12 +447,12 @@ button:focus-visible {
 }
 
 /* ================= CARDS (PROGETTI & BLOG) ================= */
-.card--unisup h3 .u-a {
+.u-a {
   color: var(--u-ambra);
 }
 
-.card--unisup h3 .u-dash,
-.card--unisup h3 .u-s {
+.u-dash,
+.u-s {
   color: var(--u-salvia);
 }
 
@@ -493,6 +499,7 @@ button:focus-visible {
 .card-thumb--cover img {
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: cover;
 }
 
@@ -503,6 +510,8 @@ button:focus-visible {
 .card-thumb--sketch img {
   width: 100%;
   height: 100%;
+  min-height: 0;
+  max-height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
@@ -901,6 +910,10 @@ button:focus-visible {
   color: var(--inchiostro-soft);
 }
 
+.author-box .btn-group {
+  margin-top: 12px;
+}
+
 /* ================= PROGETTI & CONTATTI ================= */
 .project-banner {
   background: var(--crema);
@@ -941,13 +954,8 @@ button:focus-visible {
   margin-bottom: 12px;
 }
 
-.project-banner h2 .u-a {
-  color: var(--u-ambra);
-}
-
-.project-banner h2 .u-dash,
-.project-banner h2 .u-s {
-  color: var(--u-salvia);
+.project-banner p {
+  color: var(--inchiostro-soft);
 }
 
 .project-detail {
@@ -1015,6 +1023,10 @@ button:focus-visible {
 
 .project-meta-list strong {
   color: var(--e-bordeaux);
+}
+
+.project-meta-box .btn-group {
+  margin-top: 18px;
 }
 
 .tools-chips {
@@ -1244,17 +1256,6 @@ button:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gallery-3 figure,
-  .gallery-zoom-hint {
-    transition: none;
-  }
-
-  .gallery-3 figure:hover {
-    transform: none;
-  }
-}
-
 /* Contact Page */
 .contact-grid {
   display: grid;
@@ -1403,9 +1404,12 @@ button:focus-visible {
   position: absolute;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
+  border: 0;
 }
 
 /* ================= MOTION ================= */
@@ -1430,6 +1434,12 @@ button:focus-visible {
   }
   .reveal {
     opacity: 1;
+    transform: none;
+  }
+  .btn:hover,
+  .card:hover,
+  .ig-pill:hover,
+  .gallery-3 figure:hover {
     transform: none;
   }
 }

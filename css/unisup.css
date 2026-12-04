@@ -159,15 +159,6 @@ em.hl {
   letter-spacing: 0.01em;
 }
 
-.u-hero-title .u-a {
-  color: var(--u-ambra);
-}
-
-.u-hero-title .u-dash,
-.u-hero-title .u-s {
-  color: var(--u-salvia);
-}
-
 .u-kicker-stack {
   margin-top: 18px;
   display: flex;
@@ -305,6 +296,21 @@ em.hl {
   border-left: 4px solid var(--u-ambra);
   padding-left: 20px;
   margin: 20px 0 24px;
+}
+
+.u-dream-quote--tight {
+  margin-top: 12px;
+}
+
+.u-dream-quote small {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.82rem;
+  color: var(--u-oliva);
+  margin-top: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .u-voice-strip {
@@ -1071,17 +1077,10 @@ em.hl {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .u-planet-card {
-    transition: none;
-  }
-
-  .u-planet-card:hover {
-    transform: none;
-  }
-}
-
 /* ================= EDIZIONI ================= */
+#edizioni .u-lead {
+  margin-bottom: 28px;
+}
 .u-edition-featured {
   background: var(--carta);
   border-radius: 28px;
@@ -1183,13 +1182,16 @@ em.hl {
 }
 
 .u-edition-card {
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-rows: subgrid;
+  row-gap: 14px;
   background: var(--carta);
   border-radius: 22px;
   padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   border: 1px solid var(--bordo-soft);
+  border-block-start: 3px solid var(--u-salvia);
   transition: transform 0.25s, box-shadow 0.25s;
 }
 
@@ -1198,22 +1200,54 @@ em.hl {
   box-shadow: var(--shadow-hover);
 }
 
-.u-edition-year {
+.u-edition-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.u-edition-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   font-family: var(--font-unisup);
   font-weight: 700;
-  font-size: 1.8rem;
-  color: var(--u-salvia);
-  line-height: 1;
-  margin-bottom: 8px;
+  font-size: 1.32rem;
+  line-height: 1.2;
+  color: var(--u-bordeaux);
+}
+
+.u-edition-year-chip {
+  font-family: var(--font-unisup);
+  font-weight: 700;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--u-mattone);
+  background: var(--crema);
+  border: 1px solid rgba(151, 56, 33, 0.18);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.u-edition-card-meta {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--e-salvia-scuro);
+}
+
+.u-edition-card .u-body-p {
+  margin-bottom: 0;
 }
 
 .u-edition-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--bordo-soft);
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--bordo-soft);
   font-size: 0.88rem;
 }
 
@@ -1350,6 +1384,10 @@ em.hl {
   padding: 28px;
 }
 
+.u-contact-info .u-contact-list {
+  margin-top: 14px;
+}
+
 .u-qr-box {
   margin-top: 22px;
   padding-top: 20px;
@@ -1368,6 +1406,17 @@ em.hl {
   border: 1px solid var(--bordo-soft);
 }
 
+.u-qr-box strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--u-bordeaux);
+}
+
+.u-qr-box span {
+  font-size: 0.84rem;
+  color: var(--inchiostro-soft);
+}
+
 @media (hover: none) and (pointer: coarse), (max-width: 768px) {
   .u-qr-box {
     display: none;
@@ -1381,70 +1430,26 @@ em.hl {
   box-shadow: var(--shadow-soft);
 }
 
-.form-field {
-  margin-bottom: 16px;
-}
-
-.form-field label {
-  display: block;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--inchiostro);
-  margin-bottom: 6px;
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea {
-  width: 100%;
-  font: inherit;
-  font-size: 0.96rem;
-  padding: 11px 14px;
-  border-radius: 12px;
-  border: 1.5px solid rgba(59, 36, 32, 0.16);
+/* Override tema UniSuperiori sugli stili form di main.css */
+.theme-unisup .form-field input,
+.theme-unisup .form-field select,
+.theme-unisup .form-field textarea {
   background: #fff;
-  color: var(--inchiostro);
-  transition: border-color 0.2s;
 }
 
-.form-field input:focus,
-.form-field select:focus,
-.form-field textarea:focus {
+.theme-unisup .form-field input:focus,
+.theme-unisup .form-field select:focus,
+.theme-unisup .form-field textarea:focus {
   border-color: var(--u-arancio);
 }
 
-.form-field textarea {
+.theme-unisup .form-field textarea {
   min-height: 120px;
-  resize: vertical;
 }
 
-.form-note {
-  margin-top: 12px;
-  font-size: 0.82rem;
-  color: var(--inchiostro-soft);
-}
-
-.form-status {
-  margin-top: 14px;
-  padding: 12px 16px;
-  border-radius: 12px;
+.theme-unisup .form-status {
   background: rgba(166, 182, 152, 0.25);
   color: var(--u-bordeaux);
-  font-size: 0.92rem;
-  display: none;
-}
-
-.form-status.is-visible {
-  display: block;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
 }
 
 /* ================= PAGINA SINGOLA EDIZIONE ================= */
@@ -1489,11 +1494,40 @@ em.hl {
   height: 20px;
 }
 
+.ed-hero .u-date-pill {
+  margin-block-end: 14px;
+}
+
+.ed-hero .u-lead {
+  margin-top: 14px;
+}
+
+.ed-coming-soon {
+  background: var(--crema);
+  border-radius: 24px;
+  padding: 36px 32px;
+  border: 1px dashed rgba(151, 56, 33, 0.28);
+  max-inline-size: 62ch;
+}
+
+.ed-coming-soon .u-h2 {
+  margin-block-start: 8px;
+}
+
+.ed-coming-soon .btn-group {
+  margin-block-start: 22px;
+}
+
 .ed-switcher-box {
   background: var(--carta);
   border-radius: 22px;
   padding: 22px 24px;
   border: 1px solid var(--bordo-soft);
+}
+
+.ed-switcher-box .section-link {
+  display: inline-block;
+  margin-top: 16px;
 }
 
 .ed-year-list {
@@ -1877,6 +1911,10 @@ em.hl {
   margin-bottom: 14px;
 }
 
+.ed-dir-head .u-h3 {
+  margin-bottom: 0;
+}
+
 .ed-reset-btn {
   font: inherit;
   font-size: 0.84rem;
@@ -1989,42 +2027,43 @@ em.hl {
   transform: scale(1.03);
 }
 
-.ed-lightbox {
-  border: none;
-  border-radius: 22px;
-  padding: 20px;
-  background: var(--carta);
-  color: var(--inchiostro);
-  max-width: min(92vw, 900px);
-  margin: auto;
+/* Tematizzazione UniSuperiori del lightbox condiviso */
+.theme-unisup .lightbox-dialog::backdrop {
+  background: rgba(76, 29, 32, 0.82);
 }
 
-.ed-lightbox::backdrop {
-  background: rgba(59, 36, 32, 0.72);
-}
-
-.ed-lightbox img {
-  max-height: 75vh;
-  margin-inline: auto;
-  border-radius: 14px;
-}
-
-.ed-lightbox p {
-  margin-top: 10px;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
-.ed-lightbox-close {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: none;
+.theme-unisup .lightbox-counter {
+  font-family: var(--font-unisup);
   background: var(--crema);
-  color: var(--inchiostro);
-  font-size: 1.4rem;
-  cursor: pointer;
+  color: var(--u-mattone);
+  border: 1.5px solid var(--u-ambra);
+}
+
+.theme-unisup .lightbox-close,
+.theme-unisup .lightbox-nav {
+  background: var(--crema);
+  color: var(--u-bordeaux);
+  border-color: var(--u-ambra);
+}
+
+.theme-unisup .lightbox-close:hover,
+.theme-unisup .lightbox-nav:hover {
+  background: var(--u-arancio);
+  color: #fff;
+  border-color: var(--u-arancio);
+}
+
+.theme-unisup .lightbox-img {
+  border-radius: 22px;
+  border: 3px solid var(--crema);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-planet-card:hover,
+  .u-edition-card:hover,
+  .ed-pdf-card:hover,
+  .ed-stand-chip:hover,
+  .ed-photo-btn:hover img {
+    transform: none;
+  }
 }

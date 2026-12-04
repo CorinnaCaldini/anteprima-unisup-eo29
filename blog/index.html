@@ -46,11 +46,11 @@
       <div class="container">
         <!-- Filtri per categoria -->
         <div class="filter-bar" role="group" aria-label="Filtra gli articoli per categoria">
-          <button class="filter-pill is-active" type="button" data-filter="tutti">Tutti</button>
-          <button class="filter-pill" type="button" data-filter="racconto">Racconto · Educazione</button>
-          <button class="filter-pill" type="button" data-filter="progetto">Progetto · Report</button>
-          <button class="filter-pill" type="button" data-filter="orientamento">Orientamento</button>
-          <button class="filter-pill" type="button" data-filter="salute-mentale">Salute mentale</button>
+          <button class="filter-pill is-active" type="button" data-filter="tutti" aria-pressed="true">Tutti</button>
+          <button class="filter-pill" type="button" data-filter="racconto" aria-pressed="false">Racconto · Educazione</button>
+          <button class="filter-pill" type="button" data-filter="progetto" aria-pressed="false">Progetto · Report</button>
+          <button class="filter-pill" type="button" data-filter="orientamento" aria-pressed="false">Orientamento</button>
+          <button class="filter-pill" type="button" data-filter="salute-mentale" aria-pressed="false">Salute mentale</button>
         </div>
 
         <!-- Articolo in evidenza (esempio reale completo) -->
@@ -150,18 +150,5 @@
   </footer>
 
   <script src="../js/main.js"></script>
-  <script>
-    document.querySelectorAll('.filter-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        const filter = btn.dataset.filter;
-        document.querySelectorAll('[data-category]').forEach((item) => {
-          const match = filter === 'tutti' || item.dataset.category === filter;
-          item.classList.toggle('is-hidden', !match);
-        });
-      });
-    });
-  </script>
 </body>
 </html>

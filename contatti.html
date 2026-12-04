@@ -49,21 +49,21 @@
             <h2>Recapiti diretti</h2>
             <ul class="contact-items">
               <li>
-                <img src="assets/icons/mail-gray.svg" alt="" aria-hidden="true">
+                <img src="assets/icons/mail-gray.svg" alt="" width="20" height="20" aria-hidden="true">
                 <a href="mailto:elisa.orlandini29@gmail.com">elisa.orlandini29@gmail.com</a>
               </li>
               <li>
-                <img src="assets/icons/instagram.svg" alt="" aria-hidden="true">
+                <img src="assets/icons/instagram.svg" alt="" width="20" height="20" aria-hidden="true">
                 <a href="https://www.instagram.com/elisa.orlandinieducatrice/" target="_blank" rel="noopener noreferrer">@elisa.orlandinieducatrice</a>
               </li>
               <li>
-                <img src="assets/icons/location-sage.svg" alt="" aria-hidden="true">
+                <img src="assets/icons/location-sage.svg" alt="" width="20" height="20" aria-hidden="true">
                 <span>Valdisieve e area di Firenze (Pontassieve, Bagno a Ripoli e dintorni)</span>
               </li>
             </ul>
 
             <aside class="contact-callout">
-              <h3>Cerchi UniSuperiori?</h3>
+              <h3>Cerchi Uni-Superiori?</h3>
               <p>
                 Per candidarti come volontario universitario, fare domande sull’evento o proporre uno stand, puoi usare anche la pagina dedicata al progetto.
               </p>
@@ -152,16 +152,5 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script>
-    const form = document.getElementById('general-contact-form');
-    const statusBox = document.getElementById('general-form-status');
-    if (form && statusBox && (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        statusBox.textContent = 'Anteprima locale: quando il sito sarà online su Netlify/Cloudflare, questo modulo invierà il messaggio direttamente a elisa.orlandini29@gmail.com.';
-        statusBox.classList.add('is-visible');
-      });
-    }
-  </script>
 </body>
 </html>

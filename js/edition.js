@@ -21,6 +21,17 @@
     })
     .join('');
 
+  const calendarIcon = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="17" rx="3"/>
+      <path d="M8 2v4M16 2v4M3 10h18"/>
+    </svg>`;
+
+  const dateText = data.dateFull || `Edizione ${data.year}`;
+  const dateInner = data.dateIso
+    ? `<time datetime="${esc(data.dateIso)}">${esc(dateText)}</time>`
+    : esc(dateText);
+
   const heroHtml = `
     <section class="u-band ed-hero">
       <div class="container">
@@ -34,27 +45,53 @@
 
         <div class="ed-hero-grid">
           <div>
-            <div class="u-date-pill">${esc(data.dateDay)} <b>${esc(data.dateMonth)}</b> ${esc(data.year)}</div>
+            <div class="u-date-pill">${calendarIcon}${dateInner}</div>
             <h1 class="u-hero-title ed-title">
               <span class="u-a">UNI</span><span class="u-dash">-</span><span class="u-s">SUPERIORI</span>
               <span class="ed-title-year">${esc(data.year)}</span>
             </h1>
-            <p class="u-lead" style="margin-top:14px">${esc(data.summary)}</p>
-            <p class="ed-venue">
-              <img src="../assets/icons/location-sage.svg" alt="" aria-hidden="true">
-              <span>${esc(data.venue)}</span>
-            </p>
+            ${data.summary ? `<p class="u-lead">${esc(data.summary)}</p>` : ''}
+            ${
+              data.venue
+                ? `<p class="ed-venue">
+                    <img src="../assets/icons/location-sage.svg" alt="" width="20" height="20" aria-hidden="true">
+                    <span>${esc(data.venue)}</span>
+                  </p>`
+                : ''
+            }
           </div>
 
           <div class="ed-switcher-box">
-            <span class="u-eyebrow u-eyebrow--sage" style="margin-bottom:10px">Archivio edizioni</span>
+            <span class="u-eyebrow u-eyebrow--sage">Archivio edizioni</span>
             <div class="ed-year-list" aria-label="Cambia edizione">${navPills}</div>
-            <a class="section-link" href="index.html" style="display:inline-block;margin-top:16px">← Torna alla pagina UniSuperiori</a>
+            <a class="section-link" href="index.html">← Torna alla pagina UniSuperiori</a>
           </div>
         </div>
       </div>
     </section>
   `;
+
+  if (data.comingSoon) {
+    const comingSoonHtml = `
+      <section class="u-band u-band--carta">
+        <div class="container">
+          <div class="ed-coming-soon">
+            <span class="tag tag--unisup-sage">In arrivo</span>
+            <h2 class="u-h2 u-h2--oliva">Scheda in preparazione</h2>
+            <p class="u-body-p">
+              ${esc(data.comingSoonNote || `I contenuti completi dell’edizione ${data.year} di UniSuperiori sono in preparazione e saranno pubblicati presto in questa pagina.`)}
+            </p>
+            <div class="btn-group">
+              <a class="btn btn-u-primary" href="2026.html">Esplora l’edizione 2026</a>
+              <a class="btn btn-u-secondary" href="index.html#edizioni">Torna all’archivio</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+    root.innerHTML = heroHtml + comingSoonHtml;
+    return;
+  }
 
   // 2. ORARI & PDF SCARICABILI
   const hasSchedule = Array.isArray(data.schedule) && data.schedule.length > 0;
@@ -120,11 +157,11 @@
   let mapHtml = '';
   if (stands.length > 0) {
     const filterButtons = [
-      `<button type="button" class="ed-filter is-active" data-ambito="tutti"><i style="background:var(--inchiostro)"></i>Tutti (${stands.length})</button>`,
+      `<button type="button" class="ed-filter is-active" data-ambito="tutti" aria-pressed="true"><i style="background:var(--inchiostro)"></i>Tutti (${stands.length})</button>`,
       ...Object.entries(ambiti).map(([key, info]) => {
         const count = stands.filter((s) => (key === 'its' ? s.isIts || s.ambito === 'its' : s.ambito === key)).length;
         if (!count) return '';
-        return `<button type="button" class="ed-filter" data-ambito="${esc(key)}"><i style="background:${esc(info.color)}"></i>${esc(info.label)} (${count})</button>`;
+        return `<button type="button" class="ed-filter" data-ambito="${esc(key)}" aria-pressed="false"><i style="background:${esc(info.color)}"></i>${esc(info.label)} (${count})</button>`;
       })
     ].join('');
 
@@ -163,7 +200,7 @@
 
           <div class="ed-stands-directory">
             <div class="ed-dir-head">
-              <h3 class="u-h3" style="margin-bottom:0">Elenco banchini <span id="ed-stand-count">(${stands.length})</span></h3>
+              <h3 class="u-h3">Elenco banchini <span id="ed-stand-count">(${stands.length})</span></h3>
               <button type="button" class="ed-reset-btn" id="ed-reset-filters" hidden>Azzera filtri</button>
             </div>
             <div class="ed-stands-grid" id="ed-stands-grid"></div>
@@ -217,9 +254,9 @@
   if (hasGallery) {
     const imgs = (data.gallery || [])
       .map(
-        (g, idx) => `
-        <button type="button" class="ed-photo-btn" data-photo-idx="${idx}" aria-label="Apri foto: ${esc(g.alt || 'Foto evento')}">
-          <img src="${esc(g.src)}" alt="${esc(g.alt || 'Foto edizione ' + data.year)}" loading="lazy">
+        (g) => `
+        <button type="button" class="ed-photo-btn" data-lightbox-item${g.caption ? ` data-caption="${esc(g.caption)}"` : ''} aria-label="Apri foto: ${esc(g.alt || 'Foto evento')}">
+          <img src="${esc(g.src)}" alt="${esc(g.alt || 'Foto edizione ' + data.year)}" loading="lazy" decoding="async">
         </button>`
       )
       .join('');
@@ -234,15 +271,30 @@
         <div class="container">
           <span class="u-eyebrow">Ricordi della giornata</span>
           <h2 class="u-h2">Galleria foto ${esc(data.year)}</h2>
-          ${imgs ? `<div class="ed-gallery-grid">${imgs}</div>` : ''}
+          ${imgs ? `<div class="ed-gallery-grid" data-lightbox-gallery>${imgs}</div>` : ''}
           ${socials ? `<div class="btn-group">${socials}</div>` : ''}
         </div>
       </section>
-      <dialog class="ed-lightbox" id="ed-lightbox" aria-label="Anteprima fotografia">
-        <button type="button" class="ed-lightbox-close" id="ed-lightbox-close" aria-label="Chiudi">×</button>
-        <img id="ed-lightbox-img" src="" alt="">
-        <p id="ed-lightbox-cap"></p>
-      </dialog>
+      ${
+        imgs
+          ? `<dialog id="slide-lightbox" class="lightbox-dialog" closedby="any" aria-label="Anteprima fotografia ingrandita">
+              <div class="lightbox-shell">
+                <div class="lightbox-bar">
+                  <span class="lightbox-counter" data-lightbox-counter>1 / ${(data.gallery || []).length}</span>
+                  <form method="dialog">
+                    <button type="submit" class="lightbox-close" aria-label="Chiudi anteprima" autofocus>✕</button>
+                  </form>
+                </div>
+                <div class="lightbox-stage">
+                  <button type="button" class="lightbox-nav lightbox-nav--prev" data-lightbox-prev aria-label="Foto precedente">‹</button>
+                  <img class="lightbox-img" data-lightbox-img src="" alt="">
+                  <button type="button" class="lightbox-nav lightbox-nav--next" data-lightbox-next aria-label="Foto successiva">›</button>
+                </div>
+                <p class="lightbox-caption" data-lightbox-caption></p>
+              </div>
+            </dialog>`
+          : ''
+      }
     `;
   }
 
@@ -253,8 +305,8 @@
     const roleLabels = { studente: 'Studenti', volontario: 'Volontari', ente: 'Enti e Aziende' };
     const rolesPresent = ['studente', 'volontario', 'ente'].filter((r) => data.testimonials.some((t) => t.role === r));
     const roleBtns = [
-      `<button type="button" class="filter-pill is-active" data-role="tutti">Tutte</button>`,
-      ...rolesPresent.map((r) => `<button type="button" class="filter-pill" data-role="${r}">${roleLabels[r]}</button>`)
+      `<button type="button" class="filter-pill is-active" data-role="tutti" aria-pressed="true">Tutte</button>`,
+      ...rolesPresent.map((r) => `<button type="button" class="filter-pill" data-role="${r}" aria-pressed="false">${roleLabels[r]}</button>`)
     ].join('');
 
     const quoteCards = data.testimonials
@@ -426,6 +478,8 @@
     document.getElementById('ed-svg-wrap').appendChild(svg);
 
     // State & references
+    const standsById = new Map(stands.map((s) => [s.id, s]));
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let activeAmbito = 'tutti';
     let searchTerm = '';
     let selectedId = null;
@@ -434,9 +488,11 @@
     const gridEl = document.getElementById('ed-stands-grid');
     const countEl = document.getElementById('ed-stand-count');
     const resetBtn = document.getElementById('ed-reset-filters');
+    const detailPanel = document.getElementById('ed-detail-panel');
     const detailTitle = document.getElementById('ed-detail-title');
     const detailDesc = document.getElementById('ed-detail-desc');
     const detailExtra = document.getElementById('ed-detail-extra');
+    const filterBtns = Array.from(document.querySelectorAll('.ed-filter'));
 
     function matchesFilter(st) {
       const ambitoOk =
@@ -453,7 +509,7 @@
 
     function selectStand(id) {
       selectedId = id;
-      const st = stands.find((s) => s.id === id);
+      const st = standsById.get(id);
       if (!st) return;
 
       standNodes.forEach((node, key) => node.classList.toggle('is-selected', key === id));
@@ -488,8 +544,8 @@
       resetBtn.hidden = activeAmbito === 'tutti' && !searchTerm.trim();
 
       standNodes.forEach((node, id) => {
-        const st = stands.find((s) => s.id === id);
-        node.classList.toggle('is-dimmed', !matchesFilter(st));
+        const st = standsById.get(id);
+        node.classList.toggle('is-dimmed', !st || !matchesFilter(st));
       });
 
       if (visible.length === 0) {
@@ -508,19 +564,22 @@
             </button>`;
         })
         .join('');
-
-      gridEl.querySelectorAll('.ed-stand-chip').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectStand(btn.dataset.id);
-          document.getElementById('ed-detail-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-      });
     }
 
-    document.querySelectorAll('.ed-filter').forEach((btn) => {
+    gridEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ed-stand-chip');
+      if (!btn) return;
+      selectStand(btn.dataset.id);
+      detailPanel.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+    });
+
+    filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.ed-filter').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
         activeAmbito = btn.dataset.ambito;
         renderDirectory();
       });
@@ -535,39 +594,31 @@
       activeAmbito = 'tutti';
       searchTerm = '';
       searchInput.value = '';
-      document.querySelectorAll('.ed-filter').forEach((b) => b.classList.toggle('is-active', b.dataset.ambito === 'tutti'));
+      filterBtns.forEach((b) => {
+        const active = b.dataset.ambito === 'tutti';
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       renderDirectory();
     });
 
     renderDirectory();
   }
 
-  // Lightbox for gallery (when photos exist)
-  const lb = document.getElementById('ed-lightbox');
-  if (lb && Array.isArray(data.gallery)) {
-    const lbImg = document.getElementById('ed-lightbox-img');
-    const lbCap = document.getElementById('ed-lightbox-cap');
-    document.querySelectorAll('.ed-photo-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = data.gallery[Number(btn.dataset.photoIdx)];
-        if (!item) return;
-        lbImg.src = item.src;
-        lbImg.alt = item.alt || '';
-        lbCap.textContent = item.caption || item.alt || '';
-        lb.showModal();
-      });
-    });
-    document.getElementById('ed-lightbox-close').addEventListener('click', () => lb.close());
-    lb.addEventListener('click', (e) => {
-      if (e.target === lb) lb.close();
-    });
+  // Lightbox condiviso (definito in main.js) per le foto della galleria
+  if (typeof window.initSlideLightbox === 'function') {
+    window.initSlideLightbox();
   }
 
   // Testimonial role filters (when testimonials exist)
-  document.querySelectorAll('#testimonianze .filter-pill').forEach((btn) => {
+  const roleFilterBtns = Array.from(document.querySelectorAll('#testimonianze .filter-pill'));
+  roleFilterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('#testimonianze .filter-pill').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
+      roleFilterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       const role = btn.dataset.role;
       document.querySelectorAll('#testimonianze .quote-card').forEach((c) => {
         c.classList.toggle('is-hidden', role !== 'tutti' && c.dataset.role !== role);
