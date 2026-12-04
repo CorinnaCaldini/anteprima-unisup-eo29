@@ -1368,6 +1368,12 @@ em.hl {
   border: 1px solid var(--bordo-soft);
 }
 
+@media (hover: none) and (pointer: coarse), (max-width: 768px) {
+  .u-qr-box {
+    display: none;
+  }
+}
+
 .u-form-card {
   background: var(--carta);
   border-radius: 24px;
